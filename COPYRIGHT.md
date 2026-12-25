@@ -4,6 +4,7 @@ The [Paige theme](https://github.com/willfaught/paige) is copyright 2022 Will Fa
 
 - `assets/css/paige/bootstrap/paige.scss`
 - `layouts/_partials/paige/func-target.html`
+- `layouts/_partials/paige/tag-img.html`
 - `layouts/_partials/paige/tags-link.html`
 
 Website text copyright held by Anton Podlozny.

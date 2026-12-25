@@ -1,0 +1,35 @@
+{{/*
+Copyright 2022 Will Faught
+Modified by Anton Podlozny on 2026-12-25 from the Paige theme, version 0.123.0:
+https://github.com/willfaught/paige
+Licensed under the EUPL, version 1.2. See EUPL-1.2 in the root of this repository.
+
+The theme sizes images with "max-height: X; width: auto", which gives them no
+size until they load. This version works out the width, so space is reserved.
+*/}}
+
+{{ $params := . }}
+
+{{ $alt := $params.alt }}
+{{ $class := $params.class }}
+{{ $height := $params.height }}
+{{ $loading := $params.loading | default "eager" }}
+{{ $origin := $params.crossorigin | default "anonymous" }}
+{{ $policy := $params.referrerpolicy | default "no-referrer" }}
+{{ $priority := $params.fetchpriority }}
+{{ $sizes := $params.sizes }}
+{{ $src := $params.src }}
+{{ $srcset := $params.srcset }}
+{{ $style := $params.style }}
+{{ $title := $params.title }}
+{{ $width := $params.width }}
+
+{{ if and $height $width $style }}
+    {{ with findRESubmatch `max-height: ([0-9.]+(?:em|px|rem))` $style 1 }}
+        {{ $ratio := div (float $width) $height }}
+        {{ $reserved := printf "width: min(calc(%s * %.5f), %vpx)" (index . 0 1) $ratio $width }}
+        {{ $style = replaceRE `(^|; )width: auto` (print "${1}" $reserved) $style }}
+    {{ end }}
+{{ end }}
+
+<img {{ with $alt }} alt="{{ . }}" {{ end }} {{ with $class }} class="{{ . }}" {{ end }} crossorigin="{{ $origin }}" {{ if and $priority (ne $priority "auto") }} fetchpriority="{{ $priority }}" {{ end }} {{ with $height }} height="{{ . }}" {{ end }} {{ if ne $loading "eager" }} loading="{{ $loading }}" {{ end }} referrerpolicy="{{ $policy }}" {{ with $sizes }} sizes="{{ . }}" {{ end }} src="{{ $src }}" {{ with $srcset }} {{ printf `srcset="%s"` . | safeHTMLAttr }} {{ end }} {{ with $style }} style="{{ . | safeCSS }}" {{ end }} {{ with $title }} title="{{ . }}" {{ end }} {{ with $width }} width="{{ . }}" {{ end }}>

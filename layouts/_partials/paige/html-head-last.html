@@ -20,4 +20,28 @@
 #paige-page-content > div:not([class^="paige-shortcode"]) {
     margin-bottom: 0;
 }
+/* Fade images in as they load. Without JavaScript they are simply visible. */
+.fade-images img {
+    opacity: 0;
+    transition: opacity 0.4s ease-in;
+}
+.fade-images img.loaded {
+    opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    .fade-images img {
+        transition: none;
+    }
+}
 </style>
+<script>
+document.documentElement.classList.add("fade-images");
+for (const type of ["load", "error"]) {
+    // These events do not bubble, so listen in the capture phase.
+    document.addEventListener(type, (event) => {
+        if (event.target instanceof HTMLImageElement) {
+            event.target.classList.add("loaded");
+        }
+    }, true);
+}
+</script>
