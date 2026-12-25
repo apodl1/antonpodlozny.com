@@ -1,0 +1,19 @@
+<!--
+Copyright 2022 Will Faught
+Modified by Anton Podlozny on 2026-12-25 from the Paige theme, version 0.123.0:
+https://github.com/willfaught/paige
+Licensed under the EUPL, version 1.2. See EUPL-1.2 in the root of this repository.
+-->
+
+{{ $page := . }}
+
+{{/* The theme also loads js/paige/bootstrap/bootstrap.bundle.js, which this site does not use. */}}
+
+{{ if $page.Param "paige.enable_math" }}
+    {{ partial "paige/tag-script.html" (dict "page" $page "src" "js/paige/katex/katex.min.js") }}
+    {{ partial "paige/tag-script.html" (dict "onload" "renderMathInElement(document.body);" "page" $page "src" "js/paige/katex/auto-render.min.js") }}
+{{ end }}
+
+{{ partial "paige/schema.html" $page }}
+
+<noscript>{{ i18n "paige_javascript_is_required" }}</noscript>

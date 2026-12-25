@@ -13,6 +13,7 @@ Licensed under the EUPL, version 1.2. See EUPL-1.2 in the root of this repositor
 {{ $context := dict "color" $color "color_scheme" $scheme }}
 
 {{/* Icons: only this site's own. The theme's version also links Paige's icons. */}}
+{{/* The theme also links css/paige/bootstrap-icons/bootstrap-icons.css, which this site does not use. */}}
 
 <link href="{{ relLangURL `favicon.ico` }}" rel="shortcut icon">
 <link href="{{ relLangURL `favicon.png` }}" rel="icon" type="image/png">
@@ -23,7 +24,6 @@ Licensed under the EUPL, version 1.2. See EUPL-1.2 in the root of this repositor
 
 {{ partial "paige/tag-link.html" (dict "href" "css/paige/paige.css" "page" $page "template" true "context" $page) }}
 {{ partial "paige/tag-link.html" (dict "href" "css/paige/bootstrap/paige.scss" "page" $page "sass" true "template" true "context" $context) }}
-{{ partial "paige/tag-link.html" (dict "href" "css/paige/bootstrap-icons/bootstrap-icons.css" "page" $page) }}
 
 {{ if $page.Param "paige.enable_math" }}
     {{ partial "paige/tag-link.html" (dict "href" "css/paige/katex/katex.min.css") }}
