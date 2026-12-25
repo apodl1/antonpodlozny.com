@@ -1,4 +1,4 @@
-baseURL = '/'
+baseURL = 'https://antonpodlozny.com/'
 locale = 'en-us'
 title = 'Anton Podlozny'
 copyright = """© Anton Podlozny 2026;{{< paige-email address="anton@podlozny.com" >}}E-mail me{{< /paige-email >}}"""

@@ -1,5 +1,6 @@
 +++
 title = 'Teekkarispeksi 2023 - Univelka'
+preview = 'univelka.png'
 +++
 
 <div class="container-fluid">

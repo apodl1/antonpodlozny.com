@@ -1,5 +1,6 @@
 +++
 title = 'DASH 2018'
+preview = 'dass.jpg'
 +++
 
 <div class="container-fluid">

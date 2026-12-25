@@ -1,0 +1,38 @@
+{{/*
+Replaces Hugo's built-in partial of the same path, which supplies the image for
+link previews (Open Graph and Twitter Cards).
+
+Returns a small version of the image named by "preview" in the page's front
+matter. The file can be in the page's directory or its parent's. It is cropped to
+1200x630 around the center, or around "preview_anchor" (such as "bottom"). Pages
+without a preview use the home page's cover photo.
+*/}}
+
+{{ $page := . }}
+{{ $image := "" }}
+
+{{ with $page.Params.preview }}
+    {{ $image = $page.Resources.Get . }}
+
+    {{ if not $image }}
+        {{ with $page.Parent }}
+            {{ $image = .Resources.Get $page.Params.preview }}
+        {{ end }}
+    {{ end }}
+
+    {{ if not $image }}
+        {{ errorf "preview image %q not found for %s" . $page.Path }}
+    {{ end }}
+{{ else }}
+    {{ $image = site.Home.Resources.Get "cover.jpg" }}
+{{ end }}
+
+{{ $images := slice }}
+
+{{ with $image }}
+    {{ with .Fill (printf "1200x630 %s jpg q80" ($page.Params.preview_anchor | default "center")) }}
+        {{ $images = slice (dict "Image" . "RelPermalink" .RelPermalink "Permalink" .Permalink) }}
+    {{ end }}
+{{ end }}
+
+{{ return $images }}

@@ -1,5 +1,6 @@
 +++
 title = 'Music diploma concerts 2021'
+preview = 'diplomit.jpg'
 +++
 
 <div class="container-fluid">

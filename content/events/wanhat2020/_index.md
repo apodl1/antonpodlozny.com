@@ -1,5 +1,6 @@
 +++
 title = 'Wanhat 2020'
+preview = 'wanhat2020.jpg'
 +++
 
 <div class="container-fluid">

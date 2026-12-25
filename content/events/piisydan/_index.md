@@ -1,5 +1,7 @@
 +++
 title = 'Teekkarispeksi 2026 - Piisydän'
+preview = 'piisydan_crop.png'
+preview_anchor = 'bottom'
 +++
 
 <div class="container-fluid">

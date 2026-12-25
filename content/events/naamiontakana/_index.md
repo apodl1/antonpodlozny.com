@@ -1,5 +1,6 @@
 +++
 title = 'Teekkarispeksi 2024 - Naamion Takana'
+preview = 'naamiontakana1.png'
 +++
 
 <div class="container-fluid">
