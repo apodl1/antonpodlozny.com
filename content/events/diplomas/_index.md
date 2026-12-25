@@ -28,4 +28,4 @@ title = 'Music diploma concerts 2021'
     </div>
 </div>
 <br>
-{{< paige-gallery images="*.jpg" maxheight="10rem" type="rows" maxheight="16rem" linked=true process="webp picture x2000 q50" />}}
+{{< paige-gallery images="*.jpg" maxheight="10rem" type="rows" maxheight="16rem" linked=true process="webp picture x768 q75" />}}

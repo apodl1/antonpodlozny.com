@@ -8,7 +8,7 @@ aliases:
 ---
 
 {{< paige-figure float="end" >}}
-{{< paige-image alt="Photo of me" class="rounded-5 img-fluid" maxheight="22rem" src="cover.jpg" process="webp picture x1500 q50" >}}
+{{< paige-image alt="Photo of me" class="rounded-5 img-fluid" maxheight="22rem" src="cover.jpg" process="webp picture x768 q75" >}}
 {{< /paige-figure >}}
 
 <div class="container-fluid">
@@ -88,7 +88,7 @@ aliases:
 <div class="d-flex d-md-none" style="height: 1rem"></div>
 
 {{< paige-gallery align="start" >}}
-{{< paige-image alt="Photo of sound consoles" maxheight="21rem" class="img-fluid" linked=true process="webp picture x1000 q50" src="tiskit.jpg">}}
-{{< paige-image alt="Photo of me" maxheight="21rem" class="img-fluid" linked=true process="webp picture x1000 q50" src="LÄPÄRI1_spex24.jpg">}}
-{{< paige-image alt="Photo of me" maxheight="21rem" class="img-fluid" linked=true process="webp picture x1000 q50" src="speksi.jpg">}}
+{{< paige-image alt="Photo of sound consoles" maxheight="21rem" class="img-fluid" linked=true process="webp picture x768 q75" src="tiskit.jpg">}}
+{{< paige-image alt="Photo of me" maxheight="21rem" class="img-fluid" linked=true process="webp picture x768 q75" src="LÄPÄRI1_spex24.jpg">}}
+{{< paige-image alt="Photo of me" maxheight="21rem" class="img-fluid" linked=true process="webp picture x768 q75" src="speksi.jpg">}}
 {{< /paige-gallery >}}
