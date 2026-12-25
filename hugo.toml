@@ -1,7 +1,7 @@
 baseURL = '/'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'Anton Podlozny'
-copyright = """© Anton Podlozny 2026;{{< paige/email address="anton@podlozny.com" >}}E-mail me{{< /paige/email >}}"""
+copyright = """© Anton Podlozny 2026;{{< paige-email address="anton@podlozny.com" >}}E-mail me{{< /paige-email >}}"""
 
 [[module.imports]]
 path = "github.com/willfaught/paige"
@@ -12,19 +12,19 @@ weight = 10
 [[languages.en.menu.main]]
 identifier = "home"
 name = "About me"
-url = "/"
+pageRef = "/"
 weight = 10
 
 [[languages.en.menu.main]]
 identifier = "projects"
 name = "Projects"
-url = "/projects/"
+pageRef = "/projects"
 weight = 20
 
 [[languages.en.menu.main]]
 identifier = "events"
 name = "Events"
-url = "/events/"
+pageRef = "/events"
 weight = 30
 
 [[languages.en.menu.main]]
@@ -41,3 +41,28 @@ weight = 50
 
 [markup.goldmark.renderer]
 unsafe = true
+
+# Unwanted Paige UI
+[params.paige.site]
+menu_style = "pills"
+disable_title = true # layouts/_partials/paige/site-header-first.html has its own
+disable_breadcrumbs = true
+disable_credit = true
+
+[params.paige.pages]
+disable_authors = true
+disable_collections = true
+disable_keywords = true
+disable_next = true
+disable_pages = true
+disable_prev = true
+disable_reading_time = true
+disable_sections = true
+disable_series = true
+disable_toc = true
+disable_word_count = true
+
+# Publish only the images that pages use. This also works around a Hugo bug that
+# breaks links to full-size photos: https://github.com/gohugoio/hugo/issues/10584
+[cascade.build]
+publishResources = false

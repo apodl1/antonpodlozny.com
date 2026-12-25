@@ -1,0 +1,23 @@
+<style>
+/* Lay figures out as if the theme's outer wrapper didn't exist. */
+.paige-shortcode-figure {
+    display: contents;
+}
+.paige-shortcode-figure > div {
+    margin: 0.2rem !important;
+}
+#paige-site-menu > .nav {
+    justify-content: flex-start !important;
+}
+/* Space above the content on pages without a description, and without a title. */
+#paige-page-title:last-child {
+    margin-bottom: 1rem;
+}
+.paige-kind-home > #paige-page-content {
+    margin-top: 1rem;
+}
+/* The theme adds a bottom margin to every top-level block. */
+#paige-page-content > div:not([class^="paige-shortcode"]) {
+    margin-bottom: 0;
+}
+</style>

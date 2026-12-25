@@ -1,0 +1,42 @@
+// This file has been modified from the original Paige theme, which is licensed under the Apache License, Version 2.0.
+// See https://github.com/willfaught/paige for the Paige theme.
+// See LICENSES/Apache-2.0 for a copy of the license.
+
+// Dart Sass 2 removed the global red(), green(), blue() and opacity() functions,
+// which Bootstrap 5.3 still calls. Remove this file once Bootstrap or Paige
+// supports Dart Sass 2.
+
+@use "sass:color";
+@use "sass:math";
+
+@function red($color) {
+  @return math.round(color.channel($color, "red", $space: rgb));
+}
+
+@function green($color) {
+  @return math.round(color.channel($color, "green", $space: rgb));
+}
+
+@function blue($color) {
+  @return math.round(color.channel($color, "blue", $space: rgb));
+}
+
+@function opacity($color) {
+  @return color.channel($color, "alpha");
+}
+
+{{ $params := . }}
+
+{{ $color := $params.color }}
+{{ $colorscheme := $params.color_scheme }}
+
+{{ $auto := and (not (eq $colorscheme "dark")) (not (eq $colorscheme "light")) }}
+
+{{ if $auto }}
+    $color-mode-type: media-query;
+{{ end }}
+
+$breadcrumb-divider: quote("·");
+$primary: {{ $color }};
+
+@import "bootstrap";

@@ -27,4 +27,4 @@ title = 'Wanhat 2020'
         </div>
     </div>
 </div>
-{{< paige/gallery images="*.jpg" maxheight="10rem" type="rows" maxheight="16rem" linked="unprocessed" process="webp picture x2000 q50" />}}
+{{< paige-gallery images="*.jpg" maxheight="10rem" type="rows" maxheight="16rem" linked=true process="webp picture x2000 q50" />}}

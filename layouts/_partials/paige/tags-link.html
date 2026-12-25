@@ -1,0 +1,33 @@
+<!--
+This file has been modified from the original Paige theme, which is licensed under the Apache License, Version 2.0.
+See https://github.com/willfaught/paige for the Paige theme.
+See LICENSES/Apache-2.0 for a copy of the license.
+-->
+
+{{ $page := . }}
+
+{{ $color := $page.Param "paige.site.color" | default "#0d6efd" }}
+{{ $scheme := $page.Param "paige.site.color_scheme" | default "auto" }}
+
+{{ $context := dict "color" $color "color_scheme" $scheme }}
+
+{{/* Icons: only this site's own. The theme's version also links Paige's icons. */}}
+
+<link href="{{ relLangURL `favicon.ico` }}" rel="shortcut icon">
+<link href="{{ relLangURL `favicon.png` }}" rel="icon" type="image/png">
+<link href="{{ relLangURL `favicon-16x16.png` }}" rel="icon" sizes="16x16" type="image/png">
+<link href="{{ relLangURL `favicon-32x32.png` }}" rel="icon" sizes="32x32" type="image/png">
+<link color="{{ $color }}" href="{{ relLangURL `safari-pinned-tab.svg` }}" rel="mask-icon">
+<link href="{{ relLangURL `site.webmanifest` }}" rel="manifest">
+
+{{ partial "paige/tag-link.html" (dict "href" "css/paige/paige.css" "page" $page "template" true "context" $page) }}
+{{ partial "paige/tag-link.html" (dict "href" "css/paige/bootstrap/paige.scss" "page" $page "sass" true "template" true "context" $context) }}
+{{ partial "paige/tag-link.html" (dict "href" "css/paige/bootstrap-icons/bootstrap-icons.css" "page" $page) }}
+
+{{ if $page.Param "paige.enable_math" }}
+    {{ partial "paige/tag-link.html" (dict "href" "css/paige/katex/katex.min.css") }}
+{{ end }}
+
+{{ range $page.AlternativeOutputFormats }}
+    <link href="{{ .RelPermalink }}" rel="{{ .Rel }}" type="{{ .MediaType }}">
+{{ end }}
