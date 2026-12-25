@@ -48,6 +48,7 @@ menu_style = "pills"
 disable_title = true # layouts/_partials/paige/site-header-first.html has its own
 disable_breadcrumbs = true
 disable_credit = true
+external_link_new_tab = true
 
 [params.paige.pages]
 disable_authors = true

@@ -1,0 +1,17 @@
+{{/*
+This file has been modified from the original Paige theme, which is licensed under the Apache License, Version 2.0.
+See https://github.com/willfaught/paige for the Paige theme.
+See LICENSES/Apache-2.0 for a copy of the license.
+
+The theme's version treats URLs that end with the base URL as internal. This
+site's base URL is "/", so that included every external URL with a trailing slash.
+*/}}
+
+{{ $params := . }}
+
+{{ $page := $params.page }}
+{{ $url := $params.url }}
+
+{{ $external := and (urls.Parse $url).IsAbs (not (strings.HasPrefix $url site.BaseURL)) }}
+
+{{ return cond (and $external ($page.Param "paige.site.external_link_new_tab" | not | not)) "_blank" "" }}
