@@ -44,6 +44,7 @@ unsafe = true
 
 # Unwanted Paige UI
 [params.paige.site]
+color_scheme = "dark"
 menu_style = "pills"
 disable_title = true # layouts/_partials/paige/site-header-first.html has its own
 disable_breadcrumbs = true
